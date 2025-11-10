@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dolce Italia — Ristorante</title>
+  <meta name="description" content="Dolce Italia - Auténtica cocina italiana. Reserva por WhatsApp, consulta el menú y pide desde tu móvil." />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Playfair Display para toque gourmet -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--brand:#c53030}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    h1,h2,h3,h4{font-family:'Playfair Display', serif}
+    /* WhatsApp pulse */
+    .whatsapp-pulse::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      animation: pulse 1.8s infinite;
+      opacity: .22;
+      background: radial-gradient(circle at center, rgba(34,197,94,.6), transparent 40%);
+      z-index: -1;
+    }
+    @keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.6);opacity:0}}
+    /* Reserva overlay */
+    .reserva-bg{background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s='); background-size: cover; background-position: center;}
+    /* pequeño fade-out */
+    .fade-out{transition:opacity .4s ease;opacity:0}
+  </style>
+</head>
+<body class="antialiased bg-white text-gray-800 leading-relaxed">
+  <!-- Header -->
+  <header class="fixed w-full bg-white/80 backdrop-blur z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border-2 border-red-600 flex items-center justify-center font-bold text-red-600">DI</div>
+        <span class="font-semibold text-lg">Dolce Italia</span>
+      </a>
+      <nav class="hidden md:flex gap-6 items-center">
+        <a href="#menu" class="hover:text-red-600">Menú</a>
+        <a href="#destacados" class="hover:text-red-600">Destacados</a>
+        <a href="#reserva" class="hover:text-red-600">Reservas</a>
+        <a href="#ubicacion" class="hover:text-red-600">Ubicación</a>
+      </nav>
+      <button id="btn-menu" class="md:hidden p-2 rounded hover:bg-gray-100" aria-label="Abrir menú móvil">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t">
+      <div class="p-4 flex flex-col gap-3">
+        <a href="#menu" class="block">Menú</a>
+        <a href="#destacados" class="block">Destacados</a>
+        <a href="#reserva" class="block">Reservas</a>
+        <a href="#ubicacion" class="block">Ubicación</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="pt-24">
+    <!-- Banner -->
+    <section id="home" class="relative bg-[url('https://images.unsplash.com/photo-1542444459-db2a22e7a4d8?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=')] bg-cover bg-center h-[56vh] flex items-center">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/35 to-black/20"></div>
+      <div class="max-w-6xl mx-auto p-6 relative z-10 text-white">
+        <h1 class="text-4xl md:text-5xl font-bold">Bienvenido a <span class="text-red-600">Dolce Italia</span></h1>
+        <p class="mt-3 max-w-2xl">Sabores auténticos de Italia: pastas, pizzas artesanales y un ambiente para disfrutar en familia.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#menu" class="px-4 py-2 bg-red-600 rounded text-white hover:bg-red-700">Ver Menú</a>
+          <a href="#reserva" class="px-4 py-2 border border-white rounded hover:bg-white hover:text-red-600">Reservar Mesa</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destacados -->
+    <section id="destacados" class="max-w-6xl mx-auto p-6">
+      <h2 class="text-2xl font-semibold mb-4">Platos destacados</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- ejemplo de destacados usando rutas locales por si las reemplazas luego -->
+        <article class="group bg-white shadow rounded overflow-hidden">
+          <img src="pizza napolitana.jpg" alt="Pizza Napolitana" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
+          <div class="p-4">
+            <h3 class="font-semibold">Pizza Napolitana</h3>
+            <p class="text-sm text-gray-600 mt-2">Tomate San Marzano, mozzarella di bufala, albahaca fresca.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">$6500</span>
+              <button class="px-3 py-1 border rounded text-sm hover:bg-red-600 hover:text-white btn-pedir" data-item="Pizza Napolitana">Pedir</button>
+            </div>
+          </div>
+        </article>
+        <article class="group bg-white shadow rounded overflow-hidden">
+          <img src="Pasta Carbonara.jpg" alt="Pasta Carbonara" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
+          <div class="p-4">
+            <h3 class="font-semibold">Pasta Carbonara</h3>
+            <p class="text-sm text-gray-600 mt-2">Espagueti, pecorino romano, huevo y panceta.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">$6900</span>
+              <button class="px-3 py-1 border rounded text-sm hover:bg-red-600 hover:text-white btn-pedir" data-item="Pasta Carbonara">Pedir</button>
+            </div>
+          </div>
+        </article>
+        <article class="group bg-white shadow rounded overflow-hidden">
+          <img src="Lasagna Tradizionale.jpg" alt="Lasagna" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
+          <div class="p-4">
+            <h3 class="font-semibold">Lasagna Tradizionale</h3>
+            <p class="text-sm text-gray-600 mt-2">Ragù de carne, bechamel y pasta fresca.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">$7200</span>
+              <button class="px-3 py-1 border rounded text-sm hover:bg-red-600 hover:text-white btn-pedir" data-item="Lasagna Tradizionale">Pedir</button>
+            </div>
+          </div>
+        </article>
+        <article class="group bg-white shadow rounded overflow-hidden">
+          <img src="Tiramisu.jpg" alt="Tiramisú" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
+          <div class="p-4">
+            <h3 class="font-semibold">Tiramisú</h3>
+            <p class="text-sm text-gray-600 mt-2">Mascarpone, café y cacao.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">$4300</span>
+              <button class="px-3 py-1 border rounded text-sm hover:bg-red-600 hover:text-white btn-pedir" data-item="Tiramisú">Pedir</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Menú completo (entradas, platos, bebidas, postres) -->
+    <section id="menu" class="bg-gray-50 py-8">
+      <div class="max-w-6xl mx-auto p-6">
+        <h2 class="text-3xl font-bold text-center text-red-600 mb-8">Menú</h2>
+
+        <!-- Entradas -->
+        <div class="mb-10">
+          <h3 class="text-2xl font-semibold text-gray-700 mb-4">Entradas / Antipasti</h3>
+          <div class="grid md:grid-cols-4 gap-6">
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Bruschetta.jpg" alt="Bruschetta" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Bruschetta</h4>
+                <p class="text-sm text-gray-600">Pan tostado con tomate, ajo y albahaca.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$3200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Bruschetta">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Carpaccio di Manzo.jpg" alt="Carpaccio" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Carpaccio di Manzo</h4>
+                <p class="text-sm text-gray-600">Láminas finas de ternera con parmesano.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$4500</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Carpaccio di Manzo">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Ensalada Caprese.jpg" alt="Caprese" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Ensalada Caprese</h4>
+                <p class="text-sm text-gray-600">Mozzarella, tomate y albahaca fresca.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$3800</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Ensalada Caprese">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Arancini.jpg" alt="Arancini" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Arancini</h4>
+                <p class="text-sm text-gray-600">Croquetas de arroz rellenas con queso.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$3600</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Arancini">Pedir</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Platos principales -->
+        <div class="mb-10">
+          <h3 class="text-2xl font-semibold text-gray-700 mb-4">Platos principales</h3>
+          <div class="grid md:grid-cols-4 gap-6">
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Lasaña Boloñesa.jpg" alt="Lasagna" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Lasaña Boloñesa</h4>
+                <p class="text-sm text-gray-600">Pasta casera con ragù y bechamel.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$7200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Lasaña Boloñesa">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Pizza Margherita.jpg" alt="Pizza Margherita" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Pizza Margherita</h4>
+                <p class="text-sm text-gray-600">Masa fina, mozzarella DOP y albahaca.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$6500</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Pizza Margherita">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Pasta Carbonara.jpg" alt="Spaghetti" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Spaghetti Carbonara</h4>
+                <p class="text-sm text-gray-600">Con panceta, huevo y queso pecorino.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$6900</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Spaghetti Carbonara">Pedir</button></div>
+              </div>
+            </article>
+
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Risotto de Hongos.jpg" alt="Risotto" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Risotto de Hongos</h4>
+                <p class="text-sm text-gray-600">Arroz cremoso con hongos y parmesano.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$7100</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Risotto de Hongos">Pedir</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bebidas -->
+        <div class="mb-10">
+          <h3 class="text-2xl font-semibold text-gray-700 mb-4">Bebidas</h3>
+          <div class="grid md:grid-cols-4 gap-6">
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Vino Tinto de la Casa.jpg" alt="Vino Tinto" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Vino Tinto de la Casa</h4>
+                <p class="text-sm text-gray-600">Cabernet Sauvignon seleccionado.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$5200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Vino Tinto de la Casa">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Vino Blanco.jpg" alt="Vino Blanco" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Vino Blanco</h4>
+                <p class="text-sm text-gray-600">Chardonnay o Pinot Grigio.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$5200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Vino Blanco">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Aperol Spritz.jpg" alt="Aperol Spritz" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Aperol Spritz</h4>
+                <p class="text-sm text-gray-600">Aperol, prosecco y soda.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$4500</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Aperol Spritz">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Agua Mineral.jpg" alt="Agua Mineral" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Agua Mineral</h4>
+                <p class="text-sm text-gray-600">Con o sin gas — 500ml.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$1200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Agua Mineral">Pedir</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Postres -->
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-700 mb-4">Postres</h3>
+          <div class="grid md:grid-cols-4 gap-6">
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Tiramisu.jpg" alt="Tiramisú" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Tiramisú</h4>
+                <p class="text-sm text-gray-600">Mascarpone, café y bizcocho empapado.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$4300</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Tiramisú">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Panna Cotta.jpg" alt="Panna Cotta" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Panna Cotta</h4>
+                <p class="text-sm text-gray-600">Crema con coulis de frutos rojos.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$4100</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Panna Cotta">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Gelato Italiano.jpg" alt="Gelato" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Gelato Italiano</h4>
+                <p class="text-sm text-gray-600">Helado artesanal — sabores variados.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$3800</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Gelato Italiano">Pedir</button></div>
+              </div>
+            </article>
+            <article class="border rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+              <img src="Cannoli Siciliani.jpg" alt="Cannoli" class="h-40 w-full object-cover">
+              <div class="p-4">
+                <h4 class="font-semibold">Cannoli Siciliani</h4>
+                <p class="text-sm text-gray-600">Masa crujiente rellena de ricotta dulce.</p>
+                <div class="mt-3 flex items-center justify-between"><span class="font-bold text-red-600">$4200</span><button class="btn-pedir px-3 py-1 bg-red-600 text-white rounded" data-item="Cannoli Siciliani">Pedir</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sección de Reservas (justo después del menú) -->
+    <section id="reserva" class="reserva-bg py-16">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-8 shadow-lg">
+          <h2 class="text-3xl font-bold text-red-600">Reserva tu mesa</h2>
+          <p class="mt-2 text-gray-700">Elige el tipo de reserva y asegura tu lugar en Dolce Italia.</p>
+
+          <form id="reservaForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" onsubmit="handleReserva(event)">
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required class="p-3 border rounded" />
+            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required class="p-3 border rounded" />
+            <input type="date" id="fecha" name="fecha" required class="p-3 border rounded" />
+            <input type="time" id="hora" name="hora" required class="p-3 border rounded" />
+            <select id="personas" name="personas" class="p-3 border rounded md:col-span-1">
+              <option value="1">1 persona</option>
+              <option value="2" selected>2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+            </select>
+            <select id="tipo" name="tipo" class="p-3 border rounded md:col-span-1">
+              <option value="normal">Normal</option>
+              <option value="vip">VIP</option>
+            </select>
+            <textarea id="notas" name="notas" rows="3" placeholder="Notas adicionales (alergias, ocasión...)" class="p-3 border rounded md:col-span-2"></textarea>
+
+            <div class="md:col-span-2 flex items-center gap-4">
+              <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded">Reservar por WhatsApp</button>
+              <button id="btn-send-email" type="button" class="px-4 py-2 border rounded">Enviar por Email</button>
+            </div>
+          </form>
+
+          <div id="reservaFeedback" class="mt-4 text-green-600 hidden">✅ ¡Gracias! Te contactaremos pronto por WhatsApp 🍷🇮🇹</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y horarios -->
+    <section id="ubicacion" class="max-w-6xl mx-auto p-6">
+      <h2 class="text-2xl font-semibold mb-4">Ubicación y horarios</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <p>Via Roma 12, Firenze, Italia</p>
+          <p class="mt-2">Horario: Lun - Vie 12:00 - 15:00, 19:00 - 23:00 | Sáb - Dom 12:00 - 23:30</p>
+          <p class="mt-2">Tel: +54 3755 511057</p>
+        </div>
+        <div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-6 mt-12">
+    <div class="max-w-6xl mx-auto p-6 flex flex-col md:flex-row justify-between">
+      <div>
+        <h3 class="font-bold">Dolce Italia</h3>
+        <p class="text-sm">Auténtica experiencia italiana.</p>
+      </div>
+      <div class="mt-4 md:mt-0 text-sm">
+        <p>Enlaces: Menú · Reservas · Ubicación</p>
+        <p class="mt-2">© <span id="year"></span> Dolce Italia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a id="whatsappBtn" href="#" target="_blank" rel="noopener" class="fixed right-5 bottom-5 z-50 whatsapp-pulse" aria-label="Abrir WhatsApp">
+    <div class="relative w-14 h-14 rounded-full bg-green-500 flex items-center justify-center shadow-lg text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20.487 3.513A11.815 11.815 0 0012 .5C5.648.5.999 5.15.999 11.5c0 2.043.537 4.04 1.557 5.792L.5 23.5l6.368-1.637A11.95 11.95 0 0012 23c6.352 0 11.001-4.65 11.001-11.5 0-1.99-.515-3.857-1.514-5.987zM12 20.5c-1.5 0-2.964-.4-4.25-1.152l-.305-.182-3.78.973.999-3.53-.2-.33A8.503 8.503 0 013.5 11.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5S20.694 20.5 16 20.5zM17.01 14.39c-.25-.125-1.477-.73-1.705-.813-.228-.085-.394-.125-.56.125s-.64.812-.785.98c-.145.17-.29.188-.54.063-.25-.125-1.055-.388-2.01-1.24-.744-.66-1.246-1.477-1.39-1.727-.145-.25-.016-.385.109-.51.112-.112.25-.29.375-.435.125-.145.167-.25.25-.416.083-.167.042-.312-.021-.437-.063-.125-.56-1.35-.77-1.86-.203-.49-.409-.423-.56-.43l-.477-.01c-.167 0-.437.063-.666.312-.228.25-.874.854-.874 2.083 0 1.229.895 2.417 1.02 2.583.125.167 1.765 2.695 4.28 3.78 2.515 1.083 2.515.723 2.968.678.452-.042 1.477-.602 1.685-1.183.205-.583.205-1.08.145-1.183-.063-.104-.228-.166-.477-.29z"/></svg>
+    </div>
+  </a>
+
+  <script>
+    // Número confirmado por el usuario (sin caracteres)
+    const WHATSAPP_NUMBER = '543755511057'; // +54 3755 511057 -> sin signos
+
+    // Toggle mobile menu
+    const btnMenu = document.getElementById('btn-menu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    btnMenu?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href && href.length>1){
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({behavior:'smooth', block:'start'});
+          // close mobile menu
+          if(!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+        }
+      })
+    });
+
+    // Set footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Abre WhatsApp con mensaje
+    function openWhatsAppMessage(message){
+      const clean = WHATSAPP_NUMBER.replace(/[^0-9]/g,'');
+      const url = `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // Botones 'Pedir' en tarjetas
+    document.querySelectorAll('.btn-pedir').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const item = btn.getAttribute('data-item') || 'Pedido';
+        const message = `Hola, quiero pedir: 1 x ${item}. Por favor confirmar disponibilidad y precio.`;
+        openWhatsAppMessage(message);
+      });
+    });
+
+    // Manejo de la reserva: abre WhatsApp y muestra feedback que desaparece a los 3s
+    function handleReserva(e){
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const personas = document.getElementById('personas').value;
+      const tipo = document.getElementById('tipo').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      if(!nombre||!telefono||!fecha||!hora||!personas){
+        alert('Por favor completa los campos requeridos.');
+        return;
+      }
+
+      const mensaje = `Reserva:%0ANombre: ${nombre}%0ATel: ${telefono}%0AFecha: ${fecha}%0AHora: ${hora}%0APersonas: ${personas}%0ATipo: ${tipo}%0ANotas: ${notas}`;
+      openWhatsAppMessage(decodeURIComponent(mensaje));
+
+      const feedback = document.getElementById('reservaFeedback');
+      feedback.classList.remove('hidden');
+      feedback.style.opacity = '1';
+
+      // desaparecer después de 3 segundos con transición
+      setTimeout(()=>{
+        feedback.style.transition = 'opacity 0.5s ease';
+        feedback.style.opacity = '0';
+        setTimeout(()=>{ feedback.classList.add('hidden'); feedback.style.opacity = ''; }, 500);
+      }, 3000);
+
+      // opcional: reset del formulario
+      // document.getElementById('reservaForm').reset();
+    }
+
+    // Enviar por email (mailto)
+    document.getElementById('btn-send-email').addEventListener('click', ()=>{
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const personas = document.getElementById('personas').value;
+      const tipo = document.getElementById('tipo').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      if(!nombre||!telefono||!fecha||!hora||!personas){
+        alert('Por favor completa los campos requeridos.');
+        return;
+      }
+
+      const subject = encodeURIComponent('Reserva - Dolce Italia');
+      const body = encodeURIComponent(`Reserva:%0ANombre: ${nombre}%0ATel: ${telefono}%0AFecha: ${fecha}%0AHora: ${hora}%0APersonas: ${personas}%0ATipo: ${tipo}%0ANotas: ${notas}`);
+      window.location.href = `mailto:kretschmer218@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // WhatsApp flotante
+    document.getElementById('whatsappBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      openWhatsAppMessage('Hola, quisiera información sobre el restaurante Dolce Italia.');
+    });
+  </script>
+</body>
+</html>
